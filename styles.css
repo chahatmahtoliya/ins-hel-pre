@@ -1,0 +1,426 @@
+/* ==========================================================================
+   BAJAJ HEALTH INSURANCE POPUP
+   Clean, organized CSS matching the reference design
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Variables
+   -------------------------------------------------------------------------- */
+:root {
+    /* Colors */
+    --primary-blue: #003d7a;
+    --cta-orange: #ff6b35;
+    --cta-orange-hover: #e55a2b;
+    --success-green: #22c55e;
+    --text-dark: #1a1f36;
+    --text-gray: #4b5563;
+    --text-light: #6b7280;
+    --bg-gradient-start: #e8f0fe;
+    --bg-gradient-end: #f5f8ff;
+    --white: #ffffff;
+    --overlay-bg: rgba(0, 0, 0, 0.7);
+
+    /* Typography */
+    --font-body: 'Inter', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Shadows */
+    --shadow-popup: 0 25px 50px rgba(0, 0, 0, 0.25);
+    --shadow-btn: 0 4px 12px rgba(255, 107, 53, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   3. Landing Page Background
+   -------------------------------------------------------------------------- */
+.landing-page {
+    position: fixed;
+    inset: 0;
+    background: url('desktopbagic.png') center/cover no-repeat;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .landing-page {
+        background-image: url('mobilebagic.png');
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. Popup Overlay
+   -------------------------------------------------------------------------- */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay-bg);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.popup-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --------------------------------------------------------------------------
+   5. Popup Container
+   -------------------------------------------------------------------------- */
+.popup-container {
+    position: relative;
+    display: flex;
+    max-width: 680px;
+    width: 100%;
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-popup);
+    overflow: hidden;
+    transform: scale(0.95) translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.popup-overlay.show .popup-container {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   6. Close Button
+   -------------------------------------------------------------------------- */
+.close-btn {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    width: 32px;
+    height: 32px;
+    background: var(--white);
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+    z-index: 10;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg);
+}
+
+@media (max-width: 768px) {
+    .close-btn {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7. Popup Content (Left Side)
+   -------------------------------------------------------------------------- */
+.popup-content {
+    flex: 0 0 55%;
+    padding: var(--space-lg) var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   8. Bajaj Logo
+   -------------------------------------------------------------------------- */
+.logo-wrapper {
+    margin-bottom: var(--space-md);
+}
+
+.logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+}
+
+.logo-icon {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.logo-text strong {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.logo-divider {
+    opacity: 0.6;
+    margin: 0 2px;
+}
+
+.logo-subtext {
+    font-size: 10px;
+    line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   9. Typography
+   -------------------------------------------------------------------------- */
+.heading {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.15;
+    margin-bottom: var(--space-sm);
+}
+
+.subheading {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    margin-bottom: var(--space-lg);
+}
+
+.subheading strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   10. Benefits List
+   -------------------------------------------------------------------------- */
+.benefits {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.benefits li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.benefits li svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.benefits li span {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   11. CTA Button
+   -------------------------------------------------------------------------- */
+.cta-btn {
+    width: 100%;
+    padding: 12px 20px;
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 61, 122, 0.35);
+    transition: all 0.2s ease;
+    margin-bottom: var(--space-md);
+}
+
+.cta-btn:hover {
+    background: #002d5a;
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer Text
+   -------------------------------------------------------------------------- */
+.footer {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   13. Popup Image (Right Side)
+   -------------------------------------------------------------------------- */
+.popup-image {
+    flex: 0 0 45%;
+    position: relative;
+}
+
+.popup-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* --------------------------------------------------------------------------
+   14. Mobile Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .popup-overlay {
+        padding: 8px;
+    }
+
+    .popup-container {
+        flex-direction: row;
+        max-width: 100%;
+        max-height: 95vh;
+    }
+
+    /* Content on LEFT */
+    .popup-content {
+        flex: 0 0 60%;
+        padding: 16px 12px;
+    }
+
+    /* Image on RIGHT */
+    .popup-image {
+        flex: 0 0 40%;
+        display: flex;
+    }
+
+    .popup-image img {
+        object-position: center center;
+    }
+
+    .logo-wrapper {
+        margin-bottom: 8px;
+    }
+
+    .logo-badge {
+        padding: 4px 8px;
+        font-size: 8px;
+    }
+
+    .logo-text strong {
+        font-size: 10px;
+    }
+
+    .logo-subtext {
+        font-size: 7px;
+    }
+
+    .heading {
+        font-size: 1rem;
+        margin-bottom: 4px;
+    }
+
+    .subheading {
+        font-size: 0.7rem;
+        margin-bottom: 10px;
+    }
+
+    .benefits {
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    .benefits li svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .benefits li span {
+        font-size: 0.65rem;
+    }
+
+    .cta-btn {
+        padding: 8px 12px;
+        font-size: 0.65rem;
+        margin-bottom: 8px;
+    }
+
+    .footer {
+        font-size: 0.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .heading {
+        font-size: 1.35rem;
+    }
+
+    .subheading {
+        font-size: 0.85rem;
+    }
+
+    .benefits li span {
+        font-size: 0.8rem;
+    }
+
+    .cta-btn {
+        padding: 12px 16px;
+        font-size: 0.8rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   15. Accessibility
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   16. Print
+   -------------------------------------------------------------------------- */
+@media print {
+    .popup-overlay {
+        display: none;
+    }
+}
